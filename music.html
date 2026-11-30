@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Organize Tamil songs into era and genre playlists with official YouTube embeds.">
+  <title>Tamil Music Shelf</title>
+  <link rel="stylesheet" href="music.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <a class="brand" href="music.html" aria-label="Tamil Music Shelf home">
+        <span class="brand-icon" aria-hidden="true">♫</span>
+        <span>Tamil Music <span class="brand-muted">Shelf</span></span>
+      </a>
+
+      <p class="sidebar-label">YOUR LIBRARY</p>
+      <nav class="sidebar-nav" aria-label="Music collection">
+        <button class="sidebar-link active" type="button" data-era="all" aria-pressed="true">
+          <span class="sidebar-icon" aria-hidden="true">▦</span>
+          <span>All songs</span>
+          <span class="sidebar-count" id="all-count">0</span>
+        </button>
+        <span class="sidebar-label era-label">ERAS</span>
+        <button class="sidebar-link" type="button" data-era="80s" aria-pressed="false">
+          <span class="sidebar-icon" aria-hidden="true">♫</span><span>80s</span>
+        </button>
+        <button class="sidebar-link" type="button" data-era="90s" aria-pressed="false">
+          <span class="sidebar-icon" aria-hidden="true">♫</span><span>90s</span>
+        </button>
+        <button class="sidebar-link" type="button" data-era="2k" aria-pressed="false">
+          <span class="sidebar-icon" aria-hidden="true">♫</span><span>2K</span>
+        </button>
+        <button class="sidebar-link" type="button" data-era="00s" aria-pressed="false">
+          <span class="sidebar-icon" aria-hidden="true">♫</span><span>00s</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon" aria-hidden="true">♪</span>
+          <p>Good music deserves a place in your collection.</p>
+        </div>
+        <a class="account-link" href="index.html">
+          <span aria-hidden="true">←</span> Account Tracker
+        </a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="breadcrumb"><span>Library</span><span aria-hidden="true">/</span><strong id="active-era-name">All songs</strong></div>
+        <div class="topbar-actions">
+          <label class="sr-only" for="song-search">Search your collection</label>
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="song-search" type="search" placeholder="Search songs..." autocomplete="off">
+            <kbd>⌕</kbd>
+          </div>
+          <button class="add-button" type="button" data-open-form><span aria-hidden="true">+</span> Add song</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL TAMIL MUSIC LIBRARY</p>
+            <h1>Your soundtrack, <span>your way.</span></h1>
+            <p class="welcome-description">Keep the songs you love organized by era and mood.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <span class="art-disc"></span>
+            <span class="art-note">♫</span>
+          </div>
+        </section>
+
+        <section class="stats-row" aria-label="Collection summary">
+          <article class="stat-card">
+            <span class="stat-icon purple" aria-hidden="true">♫</span>
+            <div><p>Total songs</p><strong id="total-count">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon coral" aria-hidden="true">◉</span>
+            <div><p>Music moods</p><strong id="mood-count">3</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green" aria-hidden="true">▦</span>
+            <div><p>Collections</p><strong id="era-count">4</strong></div>
+          </article>
+        </section>
+        <p id="song-notice" class="sr-only" role="status" aria-live="polite"></p>
+
+        <section class="library-section" id="library">
+          <div class="section-heading">
+            <div>
+              <h2 id="library-title">All songs</h2>
+              <p id="song-count" aria-live="polite">0 songs · Choose a track and enjoy the memories.</p>
+            </div>
+            <label class="genre-select">
+              <span class="sr-only">Filter by mood</span>
+              <select id="genre-filter">
+                <option value="all">All moods</option>
+                <option value="Love">Love</option>
+                <option value="Melody">Melody</option>
+                <option value="Gym">Gym</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="song-grid" class="song-grid"></div>
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">♫</span>
+            <h3>Your collection is ready</h3>
+            <p>Add an official YouTube video to start building your Tamil music library.</p>
+            <button type="button" class="empty-add-button" data-open-form>Add your first song <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <span>Videos play through YouTube. No songs are downloaded or copied.</span>
+          <span>2K and 00s are separate labels and may overlap.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="add-song-dialog" class="add-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow">GROW YOUR PLAYLIST</p>
+        <h2 id="dialog-title">Add a song</h2>
+      </div>
+      <button class="dialog-close" type="button" data-close-form aria-label="Close dialog">×</button>
+    </div>
+    <p class="dialog-description">Add a song with an official YouTube video link. Your list is saved in this browser.</p>
+    <form id="song-form" class="song-form">
+      <div class="field">
+        <label for="song-title">Song title</label>
+        <input id="song-title" name="title" type="text" maxlength="100" placeholder="Enter the song title" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="song-era">Era</label>
+          <select id="song-era" name="era" required>
+            <option value="80s">80s</option>
+            <option value="90s">90s</option>
+            <option value="2k">2K (2000–2009)</option>
+            <option value="00s">00s (separate collection)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="song-genre">Mood</label>
+          <select id="song-genre" name="genre" required>
+            <option value="Love">Love</option>
+            <option value="Melody">Melody</option>
+            <option value="Gym">Gym</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="youtube-url">YouTube video link</label>
+        <input id="youtube-url" name="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." required>
+        <small>Use a YouTube video link. Playlist links are not supported.</small>
+      </div>
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button class="cancel-button" type="button" data-close-form>Cancel</button>
+        <button class="submit-button" type="submit">Add to collection <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="music.js"></script>
+</body>
+</html>

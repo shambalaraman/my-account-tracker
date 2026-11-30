@@ -658,6 +658,23 @@ th {
     padding: 16px;
   }
 
+  .side-nav {
+    gap: 5px;
+  }
+
+  .nav-link {
+    gap: 6px;
+    padding: 8px 5px;
+    font-size: 11px;
+  }
+
+  .nav-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    font-size: 15px;
+  }
+
   .settings > button,
   form > button {
     width: 100%;
