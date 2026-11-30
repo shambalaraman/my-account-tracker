@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="welcome-panel">
+      <a class="brand" href="#overview" aria-label="My Account Tracker home">
+        <span class="brand-mark">₹</span>
+        <span>My Accounts</span>
+      </a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" id="overviewNav" href="#overview" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">⌂</span> Overview
+        </a>
+        <a class="nav-link" id="transactionsNav" href="#transactions">
+          <span class="nav-icon" aria-hidden="true">↔</span> Transactions
+        </a>
+      </nav>
+      <div class="welcome-copy">
+        <p class="eyebrow">PERSONAL FINANCE</p>
+        <h2>Make every rupee count.</h2>
+        <p>Keep your money in view. Track what comes in, what goes out, and where you stand.</p>
+      </div>
+      <p class="welcome-footer">A clearer view of your finances, every day.</p>
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+        <section id="overview" class="page-view">
+          <header class="page-header">
+          <div>
+            <p class="eyebrow">PERSONAL FINANCE / OVERVIEW</p>
+            <h1>Your money, in focus.</h1>
+            <p class="page-subtitle">A clear picture of your income, spending, and balance.</p>
+          </div>
+          <span class="overview-badge"><span aria-hidden="true"></span> Your overview</span>
+          </header>
+
+          <!-- Settings -->
+          <section class="card settings">
+          <div>
+            <label for="openingBalance">Opening Balance (₹)</label>
+            <input type="number" id="openingBalance" placeholder="0" min="0" step="0.01">
+          </div>
+          <div>
+            <label for="lowLimit">Low Balance Alert (₹)</label>
+            <input type="number" id="lowLimit" placeholder="1000" min="0" step="0.01">
+          </div>
+          <button id="saveSettings">Save settings</button>
+          </section>
+
+          <!-- Summary cards -->
+          <section class="summary" aria-label="Account summary">
+          <div class="box credit"><div class="box-label"><span>Total Credit</span><span class="summary-icon" aria-hidden="true">↗</span></div><h2 id="totalCredit">₹0.00</h2><p>Money received</p></div>
+          <div class="box debit"><div class="box-label"><span>Total Debit</span><span class="summary-icon" aria-hidden="true">↘</span></div><h2 id="totalDebit">₹0.00</h2><p>Money spent</p></div>
+          <div class="box balance" id="balanceBox"><div class="box-label"><span>Current Balance</span><span class="summary-icon" aria-hidden="true">₹</span></div><h2 id="balance">₹0.00</h2><p>Available funds</p></div>
+          </section>
+          <p id="warning" class="warning hidden">⚠️ Low balance! Your balance is below the limit.</p>
+
+          <!-- Add / edit form -->
+          <section class="card">
+            <h3 id="formTitle">Add Transaction</h3>
+            <form id="txForm">
+              <input type="hidden" id="editId">
+              <input type="date" id="date" aria-label="Transaction date" required>
+              <input type="number" id="amount" placeholder="Amount" min="0.01" step="0.01" required>
+              <select id="type" aria-label="Transaction type">
+                <option value="credit">Credit (Money In)</option>
+                <option value="debit">Debit (Money Out)</option>
+              </select>
+              <select id="category" aria-label="Transaction category">
+                <option>Salary</option>
+                <option>Food</option>
+                <option>Rent</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Health</option>
+                <option>Friends </option>
+                <option>Other</option>
+              </select>
+              <input type="text" id="note" placeholder="Note (optional)">
+              <button type="submit" id="submitBtn">Add transaction</button>
+              <button type="button" id="cancelBtn" class="hidden secondary">Cancel</button>
+            </form>
+          </section>
+        </section>
+
+        <section id="transactions" class="page-view hidden">
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">PERSONAL FINANCE / ACTIVITY</p>
+              <h1>Transactions</h1>
+              <p class="page-subtitle">Browse each transaction by category and money direction.</p>
+            </div>
+            <span class="overview-badge"><span aria-hidden="true"></span> Transaction page</span>
+          </header>
+
+          <!-- Category totals -->
+          <section class="card">
+            <div class="section-heading">
+              <div>
+                <h3>Category Breakdown</h3>
+                <p>Income and spending totals for each category.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category</th><th>Money In</th><th>Money Out</th><th>Net</th>
+                  </tr>
+                </thead>
+                <tbody id="categoryBody"></tbody>
+              </table>
+            </div>
+            <p id="categoryEmpty" class="empty">Add transactions to see totals by category.</p>
+          </section>
+
+          <!-- Filters -->
+          <section class="card filters" aria-label="Filter transactions">
+          <input type="text" id="search" placeholder="🔍 Search note / category">
+          <select id="filterType" aria-label="Filter by transaction type">
+            <option value="all">All types</option>
+            <option value="credit">Credit only</option>
+            <option value="debit">Debit only</option>
+          </select>
+          <input type="month" id="filterMonth" aria-label="Filter by month">
+          <button id="clearFilters" class="secondary">Clear filters</button>
+          </section>
+
+          <!-- History -->
+          <section class="card">
+            <div class="section-heading">
+              <div>
+                <h3>Transaction History</h3>
+                <p>Transactions are grouped by category, then by credit or debit.</p>
+              </div>
+            </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th><th>Category</th><th>Note</th><th>Type</th><th>Amount</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
+          <p id="empty" class="empty hidden">No transactions found.</p>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
